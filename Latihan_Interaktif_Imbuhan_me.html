@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Interaktif – Imbuhan me-</title>
+<style>
+:root{--navy:#17365d;--blue:#2f75b5;--teal:#159a9a;--ink:#263238;--muted:#627184;--paper:#f4f7fa;--line:#d7e1ea;--pale:#eaf2f8;--pale2:#e6f4f2}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Google Sans",Arial,sans-serif}
+header{background:var(--navy);color:#fff;padding:28px 18px 26px;border-bottom:6px solid var(--teal)}
+.wrap{max-width:960px;margin:auto;padding:0 16px}
+.kicker{font-size:.8rem;letter-spacing:.12em;text-transform:uppercase;color:#bfe6e4;font-weight:700;margin:0 0 5px}
+h1{font-size:clamp(2.1rem,5vw,3.2rem);line-height:1.1;margin:0}
+main{max-width:960px;margin:22px auto 48px;padding:0 16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0;box-shadow:0 3px 12px #17365d0a}
+h2{color:var(--navy);font-size:1.35rem;margin:0 0 12px}
+h3{color:var(--blue);font-size:1.08rem;margin:20px 0 8px}
+p{margin:7px 0}
+.small{font-size:.9rem;color:var(--muted)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-weight:700;color:var(--navy);margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid #b9c8d7;border-radius:8px;font:inherit}
+input:focus,select:focus,button:focus{outline:3px solid #a8dadd;outline-offset:2px}
+.formula{display:flex;gap:10px;align-items:center;justify-content:center;flex-wrap:wrap;background:var(--pale);padding:14px;border-radius:9px;margin:12px 0}
+.pill{background:white;border:1px solid var(--line);border-radius:8px;padding:8px 13px;font-weight:700;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:.94rem}
+th{background:var(--navy);color:#fff;text-align:left}
+th,td{padding:9px 10px;border:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:#f3f7fa}
+.note{background:var(--pale2);border-left:4px solid var(--teal);padding:12px 14px;border-radius:7px;margin:12px 0}
+.meaning{padding:11px 0;border-top:1px solid var(--line)}
+.meaning:first-of-type{border-top:0}
+.meaning strong{color:var(--navy)}
+ul{padding-left:22px}
+.tag{display:inline-block;background:var(--teal);color:white;border-radius:5px;padding:4px 10px;font-size:.78rem;font-weight:700;letter-spacing:.04em}
+.question{padding:14px 0;border-top:1px solid var(--line)}
+.question:first-child{border-top:0}
+.qtitle{font-weight:700;color:var(--navy);margin:0 0 8px}
+select.answer{width:100%;max-width:540px;padding:11px;border:1px solid #b9c8d7;border-radius:8px;font:inherit;background:#fff}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+button{border:0;border-radius:8px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--navy);color:white}.primary:disabled{opacity:.5;cursor:not-allowed}
+.secondary{background:var(--pale);color:var(--navy)}
+.status{color:#a33d3d;font-weight:700;min-height:1.4em}
+.result{display:none;border:2px solid var(--teal);background:#f1faf9}
+.score{font-size:2.7rem;line-height:1.1;color:var(--navy);font-weight:800}
+.result-row{display:flex;gap:14px;flex-wrap:wrap;margin:14px 0}
+.result-row>div{background:#fff;border:1px solid var(--line);padding:10px 14px;border-radius:8px;min-width:140px}
+.correct{color:#18734b;font-weight:700}.incorrect{color:#a33d3d;font-weight:700}
+.locked{background:#f0f2f4!important;color:#78838e!important}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:18px}
+@media(max-width:620px){.grid{grid-template-columns:1fr}.card{padding:16px}th,td{padding:7px;font-size:.87rem}}
+@media print{header{background:white;color:#111;border-bottom:2px solid #333}.kicker{color:#333}.actions{display:none}.card{box-shadow:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><p class="kicker">Tata Bahasa Indonesia</p><h1>IMBUHAN me-</h1></div></header>
+<main>
+<section class="card" id="identitas">
+<h2>Identitas Siswa</h2>
+<p>Isi nama dan kelas sebelum mengerjakan latihan.</p>
+<div class="grid">
+<div><label for="studentName">Nama</label><input id="studentName" type="text" maxlength="80" autocomplete="off" placeholder="Tuliskan nama"></div>
+<div><label for="studentClass">Kelas</label><input id="studentClass" type="text" maxlength="40" autocomplete="off" placeholder="Tuliskan kelas"></div>
+</div>
+<p class="small">Nama dan kelas akan ditampilkan pada hasil akhir.</p>
+</section>
+
+<section class="card">
+<h2>Materi: Imbuhan me- (meN-)</h2>
+<div class="note">Dalam materi sumber, awalan ini ditulis dengan lambang <em>meN-</em>. Bentuk awalan dapat berubah sesuai dengan huruf awal kata dasar, misalnya <em>memelihara</em>, <em>mencuri</em>, <em>menanam</em>, dan <em>mengambil</em>.</div>
+<h3>1. Pengertian dan Struktur Imbuhan meN-</h3>
+<p>Imbuhan <em>meN-</em> adalah lambang untuk awalan yang bentuknya dapat berubah sesuai dengan huruf awal kata dasar. Awalan ini umumnya membentuk kata kerja. Banyak kata kerja berawalan <em>meN-</em> dapat diikuti objek, tetapi ada juga yang tidak memerlukan objek.</p>
+<div class="formula"><span class="pill">SUBJEK</span><strong>+</strong><span class="pill">KATA KERJA <em>meN-</em></span><strong>+</strong><span class="pill">OBJEK</span></div>
+<p><strong>Contoh pola kalimat:</strong> Subjek + kata kerja berimbuhan <em>meN-</em> + objek.</p>
+<table><thead><tr><th>Subjek</th><th>Kata kerja meN-</th><th>Objek</th></tr></thead><tbody>
+<tr><td>Dia</td><td><em>mengambil</em></td><td>uang</td></tr>
+<tr><td>Tetangga saya</td><td><em>memelihara</em></td><td>anjing galak</td></tr>
+<tr><td>Laki-laki itu</td><td><em>mencuri</em></td><td>mobil paman saya</td></tr></tbody></table>
+<p>Namun, ada juga kata berimbuhan <em>meN-</em> yang tidak memerlukan objek.</p>
+<ul><li>Es itu <em>mencair</em>.</li><li>Anak-anak itu <em>menangis</em>.</li><li>Pesawat pengintai <em>mendarat</em>.</li></ul>
+
+<h3>2. Fungsi dan Makna Imbuhan meN-</h3>
+<div class="meaning"><strong>A. Melakukan suatu tindakan</strong><p>Sebagian besar kata berawalan <em>meN-</em> menyatakan tindakan atau aktivitas. Kata kerja ini dapat diikuti objek atau digunakan tanpa objek, bergantung pada maknanya.</p>
+<p>Contoh: Tetangga saya <em>memelihara</em> anjing galak. Laki-laki itu <em>mencuri</em> mobil paman saya. Anak-anak itu <em>menangis</em>. Saudara sepupunya <em>melamun</em>.</p></div>
+<div class="meaning"><strong>B. Melakukan tindakan dengan menggunakan alat atau bahan</strong><p>Dengan kata dasar berupa kata benda bermakna alat atau bahan, awalan <em>meN-</em> menyatakan makna melakukan tindakan dengan alat atau bahan tersebut.</p>
+<p>Contoh: Mereka <em>mengebom</em> gedung itu. Laki-laki itu <em>menjebak</em> saudaranya sendiri. Ibu <em>menggunting</em> kertas. Ayah <em>mengecat</em> pagar rumah.</p></div>
+<div class="meaning"><strong>C. Menunjukkan sesuatu bergerak atau menuju ke suatu tempat</strong><p>Dengan kata dasar berupa kata benda bermakna posisi atau tempat, awalan <em>meN-</em> menyatakan arti bergerak atau menuju ke suatu tempat.</p>
+<p>Contoh: Para nelayan <em>melaut</em> pada malam hari. Pesawat pengintai <em>mendarat</em> di pulau itu. Mobil itu <em>menepi</em> ke pinggir jalan. Pesawat mulai <em>mengudara</em>.</p></div>
+<div class="meaning"><strong>D. Menunjukkan seseorang atau sesuatu menjadi suatu keadaan</strong><p>Dengan kata dasar berupa kata sifat, awalan <em>meN-</em> menyatakan makna seseorang atau sesuatu menjadi suatu keadaan.</p>
+<p>Contoh: Rambutnya <em>memutih</em> dalam 10 tahun terakhir ini. Pipinya <em>memerah</em> karena malu. Adonan itu <em>mengeras</em>. Es itu <em>mencair</em>. Suasana menjadi <em>memanas</em>.</p></div>
+<div class="meaning"><strong>E. Menunjukkan sesuatu menjadi seperti benda tertentu</strong><p>Dengan kata dasar berupa nomina (kata benda), awalan <em>meN-</em> menyatakan makna sesuatu menjadi seperti benda tersebut.</p>
+<p>Contoh: Jamur mulai <em>menjamur</em> di tempat lembap. Lumpur itu <em>membatu</em>. Orang-orang <em>menyemut</em> di depan pintu. Sampah <em>menggunung</em> di tempat pembuangan.</p></div>
+
+<h3>3. Perbandingan antara imbuhan meN- dan ber-</h3>
+<div class="meaning"><strong>A. Melakukan tindakan untuk diri sendiri dan melakukan tindakan terhadap objek</strong><p>Awalan <em>ber-</em> menyatakan arti melakukan tindakan untuk diri sendiri (refleksif), sedangkan <em>meN-</em> menyatakan arti melakukan tindakan terhadap objek.</p>
+<table><thead><tr><th>Imbuhan ber-</th><th>Imbuhan meN-</th></tr></thead><tbody>
+<tr><td>Rudi <em>bercukur</em>.</td><td>Rudi <em>mencukur</em> rambut adiknya.</td></tr><tr><td>Rudi <em>berhias</em>.</td><td>Rudi <em>menghias</em> kamar.</td></tr><tr><td>Rudi <em>berjaga</em>.</td><td>Rudi <em>menjaga</em> adiknya.</td></tr><tr><td>Rudi <em>berbuat</em>.</td><td>Rudi <em>membuat</em> kue.</td></tr><tr><td>Rudi <em>berlatih</em>.</td><td>Rudi <em>melatih</em> muridnya.</td></tr></tbody></table></div>
+<div class="meaning"><strong>B. Melakukan tindakan saling dan melakukan tindakan terhadap objek</strong><p>Awalan <em>ber-</em> menyatakan arti melakukan tindakan saling, sedangkan <em>meN-</em> menyatakan arti melakukan tindakan terhadap objek.</p>
+<table><thead><tr><th>Imbuhan ber-</th><th>Imbuhan meN-</th></tr></thead><tbody>
+<tr><td>Rudi dan Doni <em>bertukar</em> baju.</td><td>Rudi <em>menukar</em> baju yang dibelinya karena kurang besar.</td></tr><tr><td>Mereka <em>berbagi</em> makanan.</td><td>Ibu <em>membagi</em> makanan kepada anak-anaknya.</td></tr></tbody></table></div>
+<div class="meaning"><strong>C. Contoh kegiatan dan tindakan terhadap objek</strong><p>Dalam contoh pada tabel, <em>bertanam</em> menggambarkan kegiatan atau pekerjaan, sedangkan <em>menanam</em> menunjukkan tindakan menanam sesuatu (objek). Perbedaan ini tidak selalu berarti bahwa <em>ber-</em> hanya untuk kegiatan rutin dan <em>meN-</em> hanya untuk tindakan satu kali.</p>
+<table><thead><tr><th>Imbuhan ber-</th><th>Imbuhan meN-</th></tr></thead><tbody><tr><td>Ayah Rudi <em>bertanam</em> jagung.</td><td>Ayah Rudi <em>menanam</em> jagung tadi pagi.</td></tr></tbody></table></div>
+<div class="meaning"><strong>D. Menyatakan keadaan dan proses perubahan</strong><p>Dalam contoh ini, <em>bersatu</em> menggambarkan keadaan atau kondisi, sedangkan <em>menyatu</em> menekankan proses menjadi satu. Makna kedua bentuk tersebut tetap bergantung pada konteks kalimat.</p>
+<table><thead><tr><th>Imbuhan ber-</th><th>Imbuhan meN-</th></tr></thead><tbody><tr><td>Para buruh <em>bersatu</em> untuk menuntut hak mereka.</td><td>Para buruh <em>menyatu</em>.</td></tr><tr><td>Warna merah <em>bersatu</em> dengan warna biru.</td><td>Warna merah <em>menyatu</em> dengan warna biru.</td></tr></tbody></table></div>
+<div class="note"><strong>Hal penting untuk diingat</strong><ul><li>Awalan <em>meN-</em> ditambahkan pada awal kata dasar dan bentuknya dapat berubah.</li><li>Awalan <em>meN-</em> umumnya membentuk kata kerja.</li><li>Kata berimbuhan <em>meN-</em> dapat menjelaskan tindakan terhadap objek.</li><li>Awalan <em>meN-</em> juga dapat menyatakan perubahan keadaan atau gerakan menuju suatu tempat.</li><li>Makna awalan <em>meN-</em> bergantung pada kata dasar dan konteks kalimat.</li></ul></div>
+</section>
+
+<section class="card" id="latihan">
+<h2>Latihan Interaktif</h2>
+<p class="small">Jumlah soal: 30 · Nilai maksimal: 100 · Setiap soal bernilai 3⅓ poin (nilai akhir dibulatkan ke bilangan bulat terdekat).</p>
+<div class="note">Pilih jawaban yang paling tepat untuk setiap soal. Setelah tombol <strong>Kirim Jawaban</strong> ditekan, semua jawaban akan dikunci dan tidak dapat diubah.</div>
+<div class="tag">BAGIAN A · 20 SOAL</div>
+<h3>A. Pilih imbuhan ber- atau meN- yang tepat!</h3>
+<p class="small">Pilih bentuk kata yang tepat untuk melengkapi setiap kalimat.</p>
+<div id="partA"></div>
+<div class="tag">BAGIAN B · 10 SOAL</div>
+<h3>B. Pilihlah kata yang tepat!</h3>
+<p class="small">Pilih salah satu kata di dalam tanda kurung untuk melengkapi kalimat.</p>
+<div id="partB"></div>
+<div class="actions"><button class="primary" id="submitBtn" type="button">Kirim Jawaban</button><span class="status" id="formStatus" role="status"></span></div>
+</section>
+
+<section class="card result" id="result" aria-live="polite">
+<h2>Hasil Latihan</h2>
+<p>Latihan telah selesai. Jawaban sudah dikunci.</p>
+<div class="result-row"><div><span class="small">Nama</span><br><strong id="resultName"></strong></div><div><span class="small">Kelas</span><br><strong id="resultClass"></strong></div></div>
+<div class="score" id="scoreText">0/100</div>
+<p id="scoreMessage"></p>
+<p><strong>Jawaban benar:</strong> <span id="correctCount"></span> dari 30 soal</p>
+<p class="small">Ambil tangkapan layar bagian hasil ini untuk dikumpulkan sesuai instruksi guru.</p>
+<div id="review"></div>
+<div class="actions"><button class="secondary" type="button" onclick="window.print()">Cetak / Simpan PDF</button></div>
+</section>
+</main>
+<footer>Tata Bahasa Indonesia · Imbuhan me-</footer>
+<script>
+const questionsA=[
+["Suami istri itu terus ________.","bertengkar","menengkar"],
+["Saya dan saudara sepupu saya akan ________ di Bali.","bertahun baru","menahun baru"],
+["Kami harus ________ dalam menerima cobaan ini.","bersabar","menyabar"],
+["Kipas itu ________ dengan cepat.","berputar","memutar"],
+["Pamanku ________ bunga untuk mencari nafkah.","bertanam","menanam"],
+["Mata anak saya ________ karena kena debu.","berair","mengair"],
+["Dina ________ laki-laki yang berusaha mencopetnya.","meninju","bertinju"],
+["Ibu jari tanganku ________.","bernanah","menanah"],
+["Kemarin pagi adik perempuan saya ________ bunga anyelir di kebun kami.","menanam","bertanam"],
+["Guru itu ________ murid yang mendapat nilai paling tinggi.","memuji","berpuji"],
+["Apakah mereka sudah ________ gambar presiden di dinding?","menggantung","bergantung"],
+["Rakyat ________ karena harga-harga naik.","mengeluh","berkeluh"],
+["Pencopet ________ tas mahasiswa itu.","menyilet","bersilet"],
+["Bis kota itu ________ ke pinggir jalan untuk mengambil penumpang.","menepi","bertepi"],
+["Montir ________ roda mobil itu dengan cepat.","memutar","berputar"],
+["Es krim ini ________ karena tidak disimpan di dalam kulkas.","mencair","bercair"],
+["Atasan Anda harus ________ cepat.","bertindak","menindak"],
+["Bayi itu sudah bisa ________.","merangkak","berangkak"],
+["Sahabat karibku akan ________ dengan suaminya.","bercerai","mencerai"],
+["Nenek saya ________ ke Cina.","berobat","mengobat"]
+];
+const questionsB=[
+["Setiap pagi saya ________ pada pukul 5.00.",["bangun","membangun"],"bangun"],
+["Orang tuanya ________ ketika ia berusia 5 tahun.",["tinggal","meninggal"],"meninggal"],
+["Kondisinya ________ dalam seminggu ini. Mudah-mudahan ia cepat sembuh.",["baik","membaik"],"membaik"],
+["Apakah ia akan ________ di kota ini bersama kita?",["tinggal","meninggal"],"tinggal"],
+["Pemerintah akan ________ terminal bus baru.",["bangun","membangun"],"membangun"],
+["Kamu harus ________ sebelum jam 11 malam.",["pulang","berpulang"],"pulang"],
+["Tadi malam Bapak Andi ________. Kami sangat berduka.",["pulang","berpulang"],"berpulang"],
+["Meskipun rambut saya ________ selama 10 tahun terakhir ini, saya tidak akan mengecatnya.",["putih","memutih"],"memutih"],
+["Tomi ________ ketika polisi berusaha menangkapnya.",["hilang","menghilang"],"menghilang"],
+["Dompet saya ________ di dalam bus.",["hilang","menghilang"],"hilang"]
+];
+function addQuestion(container,idx,prompt,opts,prefix){
+ const div=document.createElement("div");div.className="question";
+ const p=document.createElement("p");p.className="qtitle";p.textContent=prefix+idx+". "+prompt;div.appendChild(p);
+ const sel=document.createElement("select");sel.className="answer";sel.setAttribute("aria-label",prefix+" soal "+idx);
+ const blank=document.createElement("option");blank.value="";blank.textContent="Pilih jawaban";sel.appendChild(blank);
+ opts.forEach(o=>{const op=document.createElement("option");op.value=o;op.textContent=o;sel.appendChild(op)});
+ div.appendChild(sel);container.appendChild(div);
+}
+questionsA.forEach((q,i)=>addQuestion(document.getElementById("partA"),i+1,q[0],[q[1],q[2]],"A"));
+questionsB.forEach((q,i)=>addQuestion(document.getElementById("partB"),i+1,q[0],q[1],"B"));
+let submitted=false;
+document.getElementById("submitBtn").addEventListener("click",()=>{
+ if(submitted)return;
+ const name=document.getElementById("studentName").value.trim();
+ const cls=document.getElementById("studentClass").value.trim();
+ const status=document.getElementById("formStatus");
+ if(!name||!cls){status.textContent="Lengkapi nama dan kelas terlebih dahulu.";(!name?document.getElementById("studentName"):document.getElementById("studentClass")).focus();return;}
+ const selects=[...document.querySelectorAll("#latihan select")];
+ if(selects.some(s=>!s.value)){status.textContent="Jawab semua soal terlebih dahulu sebelum mengirim.";const first=selects.find(s=>!s.value);first.focus();return;}
+ let correct=0,review=[];
+ questionsA.forEach((q,i)=>{const val=document.querySelectorAll("#partA select")[i].value;const ok=val===q[1];if(ok)correct++;review.push({id:"A"+(i+1),ok,answer:q[1]});});
+ questionsB.forEach((q,i)=>{const val=document.querySelectorAll("#partB select")[i].value;const ok=val===q[2];if(ok)correct++;review.push({id:"B"+(i+1),ok,answer:q[2]});});
+ const score=Math.round(correct/30*100);
+ submitted=true;
+ selects.forEach(s=>{s.disabled=true;s.classList.add("locked")});
+ document.getElementById("studentName").readOnly=true;
+ document.getElementById("studentClass").readOnly=true;
+ document.getElementById("submitBtn").disabled=true;
+ document.getElementById("resultName").textContent=name;
+ document.getElementById("resultClass").textContent=cls;
+ document.getElementById("scoreText").textContent=score+"/100";
+ document.getElementById("correctCount").textContent=correct;
+ document.getElementById("scoreMessage").textContent=score>=90?"Sangat baik!":score>=75?"Bagus! Terus tingkatkan pemahamanmu.":score>=60?"Cukup baik. Pelajari kembali materi dan contoh kalimat.":"Tetap semangat. Pelajari kembali materi imbuhan me- dan berlatih lagi.";
+ const reviewEl=document.getElementById("review");reviewEl.innerHTML="";
+ const h=document.createElement("h3");h.textContent="Pemeriksaan jawaban";reviewEl.appendChild(h);
+ review.forEach(r=>{const p=document.createElement("p");p.className=r.ok?"correct":"incorrect";p.textContent=r.id+": "+(r.ok?"Benar":"Belum tepat · Jawaban: "+r.answer);reviewEl.appendChild(p)});
+ document.getElementById("result").style.display="block";
+ status.textContent="";
+ document.getElementById("result").scrollIntoView({behavior:"smooth",block:"start"});
+});
+</script>
+</body>
+</html>
