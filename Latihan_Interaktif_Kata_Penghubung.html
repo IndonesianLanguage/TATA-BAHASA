@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Interaktif Kata Penghubung - Kelas 12</title>
+<style>
+:root{--navy:#20364f;--teal:#2d7180;--pale:#eaf1f5;--ink:#263746;--muted:#65717b;--line:#d9e1e7;--bg:#f3f6f8;--green:#216e4a;--red:#a33b3b}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--ink);font-size:16px;line-height:1.55}
+.wrap{max-width:880px;margin:26px auto;padding:0 16px 36px}.sheet{background:#fff;border:1px solid var(--line);border-radius:17px;padding:clamp(20px,4vw,38px);box-shadow:0 8px 28px #20364f0c}
+.kicker{text-align:center;color:var(--teal);font-size:13px;font-weight:700;letter-spacing:2px;margin:3px 0}
+h1{text-align:center;color:var(--navy);font-size:clamp(23px,4vw,33px);line-height:1.2;margin:6px 0}.sub{text-align:center;color:var(--muted);margin:0 0 22px}
+.objective{background:var(--pale);border-left:4px solid var(--teal);padding:13px 16px;border-radius:9px;margin:20px 0}.objective strong{display:block;color:var(--teal);font-size:13px;margin-bottom:4px}
+.identity{display:grid;grid-template-columns:1fr 1fr;gap:13px;margin:18px 0}.field label{display:block;font-weight:700;margin-bottom:6px}.field input{width:100%;font:inherit;border:1px solid #bdc9d2;border-radius:9px;padding:11px 12px}
+button{font:inherit;font-weight:700;border:0;border-radius:9px;padding:12px 18px;cursor:pointer}.primary{background:var(--navy);color:#fff}.primary:disabled{opacity:.45;cursor:not-allowed}.secondary{background:var(--pale);color:var(--navy)}
+.note{font-size:13px;color:var(--muted);margin-top:12px}.hidden{display:none!important}
+.topline{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;color:var(--muted);font-size:14px;margin-bottom:12px}
+.progress{height:8px;background:#e6edf1;border-radius:99px;overflow:hidden;margin:10px 0 22px}.bar{height:100%;background:var(--teal);width:0}
+.section{background:var(--pale);border-radius:9px;padding:11px 15px;margin:26px 0 10px;color:var(--navy)}.section h2{font-size:17px;margin:0 0 2px}.section p{font-size:13px;color:var(--muted);margin:0}
+.q{border:1px solid var(--line);border-radius:11px;padding:15px;margin:10px 0}.qhead{font-weight:700;color:var(--navy);margin-bottom:6px}.prompt{margin:0 0 10px}
+.options{display:grid;gap:7px}.opt{display:flex;gap:10px;align-items:flex-start;padding:9px 11px;border:1px solid var(--line);border-radius:8px;cursor:pointer}.opt input{margin-top:5px;accent-color:var(--teal)}.opt:has(input:checked){background:#f1f7f8;border-color:var(--teal)}
+.actions{text-align:center;margin:26px 0 5px}.result{background:var(--pale);border-radius:13px;padding:22px;text-align:center;margin-top:18px}.resultgrid{display:flex;justify-content:center;gap:28px;flex-wrap:wrap}.resultgrid strong{display:block;font-size:12px;color:var(--muted);text-transform:uppercase}.resultgrid span{font-size:18px;font-weight:700}.score{font-size:40px;color:var(--navy);font-weight:800;margin:10px}.feedback{margin-top:18px}.feedback details{background:#fff;border:1px solid var(--line);border-radius:8px;padding:10px 13px;margin:8px 0}.correct{color:var(--green)}.wrong{color:var(--red)}
+@media(max-width:600px){.identity{grid-template-columns:1fr}.sheet{padding:19px 14px}}
+@media print{body{background:#fff}.wrap{margin:0;max-width:none}.sheet{box-shadow:none;border:0}#result{display:block!important}#quiz,#intro{display:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<section class="sheet" id="intro">
+<div class="kicker">TATA BAHASA</div>
+<h1>KATA PENGHUBUNG / CONJUNCTIONS</h1>
+<p class="sub">Kelas 12 | Kurikulum Nasional</p>
+<div class="objective"><strong>TUJUAN PEMBELAJARAN</strong>Siswa dapat memahami dan menggunakan kata penghubung untuk menambahkan informasi, menunjukkan pertentangan, dan menyatakan tujuan.</div>
+<h2 style="color:var(--navy);font-size:19px">Identitas Siswa</h2>
+<div class="identity">
+<div class="field"><label for="student">Nama</label><input id="student" type="text" placeholder="Tuliskan nama" autocomplete="name"></div>
+<div class="field"><label for="class">Kelas</label><input id="class" type="text" placeholder="Contoh: 12A"></div>
+</div>
+<div class="actions"><button class="primary" id="start">Mulai Latihan</button></div>
+<p class="note">Latihan ini terdiri atas 20 soal. Isi nama dan kelas sebelum mulai. Pilih satu jawaban untuk setiap soal. Setelah jawaban dikirim, jawaban tidak dapat diubah. Setelah selesai, silakan simpan atau tangkap layar hasil nilai.</p>
+</section>
+
+<section class="sheet hidden" id="quiz">
+<div class="topline"><span id="studentTag"></span><span id="count">0 / 20 dijawab</span></div>
+<div class="progress"><div class="bar" id="bar"></div></div>
+<div id="questions"></div>
+<div class="actions"><button class="primary" id="submit">Kirim Jawaban dan Lihat Skor</button><p class="note">Soal yang kosong akan dihitung salah. Setelah dikirim, jawaban terkunci dan tidak dapat diubah.</p></div>
+</section>
+
+<section class="sheet hidden" id="result">
+<div class="kicker">HASIL LATIHAN</div><h1>Skor Akhir</h1>
+<div class="result">
+<div class="resultgrid"><div><strong>Nama</strong><span id="rname"></span></div><div><strong>Kelas</strong><span id="rclass"></span></div></div>
+<div class="score" id="score"></div><div id="percent" style="font-weight:700;color:var(--teal)"></div><p id="summary"></p>
+</div>
+<p class="note" style="text-align:center">Jawaban sudah dikunci dan tidak dapat diubah.</p>
+<div class="feedback"><h2 style="color:var(--navy)">Umpan Balik</h2><p class="note">Buka setiap soal untuk melihat jawaban yang benar.</p><div id="review"></div></div>
+<div class="actions"><button class="secondary" onclick="window.print()">Cetak / Simpan Hasil</button></div>
+<p class="note" style="text-align:center">Silakan tangkap layar hasil akhir dan unggah ke Google Classroom.</p>
+</section>
+</div>
+<script>
+const sections=[
+{title:"Bagian 1 – Bahkan, lagi pula, namun",desc:"Pilih kata penghubung yang paling sesuai.",items:[
+["Rina suka membaca buku. …, dia juga suka menulis cerita.","Namun","Lagi pula","Walaupun",1],
+["Dia tidak hanya datang terlambat. …, dia juga tidak membawa buku.","Namun","Bahkan","Untuk",1],
+["Hari ini hujan deras. …, pertandingan tetap berlangsung.","Bahkan","Lagi pula","Namun",2],
+["Dia pandai berbahasa. …, dia dapat berbicara dalam tiga bahasa.","Bahkan","Namun","Padahal",0]
+]},
+{title:"Bagian 2 – Walaupun dan walaupun begitu",desc:"Pilih kalimat yang sesuai dengan makna bahasa Inggris.",items:[
+["Although he is small, he is strong.","Walaupun tubuhnya kecil, dia kuat.","Tubuhnya kecil karena dia kuat.","Dia kuat supaya tubuhnya kecil.",0],
+["The job is difficult. Even so, she likes it.","Pekerjaan itu mudah. Walaupun begitu, dia tidak suka.","Pekerjaan itu sulit. Walaupun begitu, dia menyukainya.","Pekerjaan itu sulit karena dia menyukainya.",1],
+["Although the computer is expensive, he wants to buy it.","Komputer itu murah, tetapi dia tidak mau membelinya.","Dia membeli komputer karena harganya murah.","Walaupun komputer itu mahal, dia ingin membelinya.",2],
+["The school is good. Even so, some students are unhappy.","Sekolah itu bagus. Walaupun begitu, beberapa siswa tidak senang.","Sekolah itu tidak bagus sehingga siswa senang.","Walaupun sekolah itu bagus, semua siswa senang.",0]
+]},
+{title:"Bagian 3 – Padahal",desc:"Pilih bagian kalimat yang tepat untuk melengkapi kalimat.",items:[
+["Ada banjir di desa itu, padahal …","hujan turun setiap hari.","musim hujan belum mulai.","sungai meluap.",1],
+["Riko dan Dewi saling membenci, padahal …","mereka dulu teman dekat.","mereka tidak pernah bertemu.","mereka baru berkenalan.",0],
+["Bus itu tidak berhenti, padahal …","jalan sedang kosong.","tidak ada penumpang.","banyak orang ingin turun.",2],
+["Dia dihukum, padahal …","dia melakukan kesalahan.","bukan dia yang mengambil uang itu.","dia mengaku bersalah.",1]
+]},
+{title:"Bagian 4 – Supaya dan untuk",desc:"Pilih kata yang tepat untuk melengkapi kalimat.",items:[
+["Kami pergi ke pasar … membeli buah-buahan segar.","supaya","untuk","namun",1],
+["Dia belajar dengan rajin … nilainya meningkat.","padahal","untuk","supaya",2],
+["Mereka pergi ke kafe … sarapan bersama.","untuk","walaupun","bahkan",0],
+["Ibu menutup jendela … nyamuk tidak masuk.","untuk","supaya","namun",1]
+]},
+{title:"Bagian 5 – Menyatakan tujuan",desc:"Pilih kata penghubung yang paling tepat untuk melengkapi kalimat.",items:[
+["Saya naik taksi … saya tidak terlambat.","supaya","padahal","namun",0],
+["Saya pulang … ibu saya tidak khawatir.","untuk","supaya","bahkan",1],
+["Kami membawa air minum …","untuk kami tidak haus.","supaya kami tidak haus.","walaupun kami tidak haus.",1],
+["Hadi menggunakan komputer …","untuk mengerjakan tugas.","padahal mengerjakan tugas.","namun mengerjakan tugas.",0]
+]}
+];
+const total=20;let studentName="",studentClass="",locked=false;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function renderQuestions(){
+ const root=document.getElementById("questions");let n=0;
+ sections.forEach(sec=>{
+  const h=document.createElement("div");h.className="section";h.innerHTML=`<h2>${esc(sec.title)}</h2><p>${esc(sec.desc)}</p>`;root.appendChild(h);
+  sec.items.forEach(item=>{
+   const card=document.createElement("article");card.className="q";
+   card.innerHTML=`<div class="qhead">Soal ${n+1}</div><p class="prompt">${esc(item[0])}</p><div class="options">${item.slice(1,4).map((op,j)=>`<label class="opt"><input type="radio" name="q${n}" value="${j}"><span>${String.fromCharCode(65+j)}. ${esc(op)}</span></label>`).join("")}</div>`;
+   root.appendChild(card);n++;
+  });
+ });
+ root.addEventListener("change",updateCount);
+}
+function updateCount(){let count=0;for(let i=0;i<total;i++)if(document.querySelector(`input[name=q${i}]:checked`))count++;document.getElementById("count").textContent=`${count} / ${total} dijawab`;document.getElementById("bar").style.width=(count/total*100)+"%";}
+document.getElementById("start").addEventListener("click",()=>{
+ studentName=document.getElementById("student").value.trim();studentClass=document.getElementById("class").value.trim();
+ if(!studentName||!studentClass){alert("Silakan isi nama dan kelas terlebih dahulu.");return;}
+ document.getElementById("studentTag").textContent=`${studentName} | ${studentClass}`;
+ document.getElementById("intro").classList.add("hidden");document.getElementById("quiz").classList.remove("hidden");renderQuestions();window.scrollTo(0,0);
+});
+document.getElementById("submit").addEventListener("click",()=>{
+ if(locked)return;
+ let unanswered=0;for(let i=0;i<total;i++)if(!document.querySelector(`input[name=q${i}]:checked`))unanswered++;
+ if(unanswered&&!confirm(`Masih ada ${unanswered} soal kosong. Kirim jawaban sekarang? Soal kosong akan dinilai salah.`))return;
+ locked=true;let index=0,score=0,review="";
+ sections.forEach(sec=>{
+  review+=`<h3 style="color:var(--teal)">${esc(sec.title)}</h3>`;
+  sec.items.forEach(item=>{
+   const chosen=document.querySelector(`input[name=q${index}]:checked`);const val=chosen?Number(chosen.value):-1;const correct=val===item[4];if(correct)score++;
+   const chosenText=val<0?"Belum dijawab":item[val+1];
+   review+=`<details><summary><strong class="${correct?"correct":"wrong"}">Soal ${index+1} – ${correct?"Benar":"Belum tepat"}</strong></summary><p>Jawaban siswa: ${esc(chosenText)}</p><p>Jawaban benar: <strong>${esc(item[item[4]+1])}</strong></p></details>`;
+   index++;
+  });
+ });
+ document.querySelectorAll("#quiz input").forEach(x=>x.disabled=true);document.getElementById("submit").disabled=true;
+ document.getElementById("quiz").classList.add("hidden");document.getElementById("result").classList.remove("hidden");
+ document.getElementById("rname").textContent=studentName;document.getElementById("rclass").textContent=studentClass;
+ document.getElementById("score").textContent=`${score} / ${total}`;document.getElementById("percent").textContent=`Nilai: ${Math.round(score/total*100)} / 100`;
+ document.getElementById("summary").textContent=`Jawaban benar ${score} dari ${total} soal.`;document.getElementById("review").innerHTML=review;window.scrollTo(0,0);
+});
+</script>
+</body>
+</html>
