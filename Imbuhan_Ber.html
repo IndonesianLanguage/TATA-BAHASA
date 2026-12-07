@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Latihan Interaktif – Imbuhan ber-</title>
+<style>
+:root{
+  --navy:#17365d;--blue:#2f75b5;--teal:#159a9a;--ink:#243342;
+  --muted:#657487;--paper:#f5f8fb;--line:#d8e2ec;--pale:#eaf2f8;
+  --pale-teal:#e6f4f2;--gold:#e5a63b;--white:#fff;--red:#b54747;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Google Sans",Arial,sans-serif;font-size:16px;line-height:1.55}
+header{background:var(--navy);color:white;padding:28px 18px 24px;border-bottom:6px solid var(--teal)}
+.wrap{max-width:980px;margin:0 auto;padding:0 16px}
+.kicker{text-transform:uppercase;letter-spacing:.13em;font-size:.78rem;font-weight:700;color:#b9e6e4;margin:0 0 5px}
+h1{font-size:clamp(2rem,5vw,3.2rem);line-height:1.08;margin:0;font-weight:800;letter-spacing:.01em}
+.sub{margin:10px 0 0;color:#e3edf6}
+main{max-width:980px;margin:22px auto 50px;padding:0 16px}
+.card{background:white;border:1px solid var(--line);border-radius:14px;padding:22px;margin:18px 0;box-shadow:0 3px 12px rgba(23,54,93,.045)}
+h2{font-size:1.35rem;color:var(--navy);margin:0 0 12px}
+h3{font-size:1.05rem;color:var(--blue);margin:20px 0 8px}
+p{margin:7px 0}
+.small{font-size:.9rem;color:var(--muted)}
+.student-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+label{display:block;font-weight:700;color:var(--navy);margin-bottom:5px}
+input[type=text]{width:100%;padding:12px;border:1px solid #b9c8d7;border-radius:8px;font:inherit}
+input:focus,select:focus,button:focus{outline:3px solid #a7d8e0;outline-offset:2px}
+.note{background:var(--pale-teal);border-left:4px solid var(--teal);padding:12px 14px;border-radius:7px;margin:12px 0}
+.formula{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;background:var(--pale);padding:14px;border-radius:10px;margin:12px 0}
+.pill{padding:8px 14px;border-radius:8px;background:white;border:1px solid var(--line);font-weight:700;color:var(--navy)}
+table{width:100%;border-collapse:collapse;margin:10px 0 16px;font-size:.94rem}
+th{background:var(--navy);color:white;text-align:left}
+th,td{padding:9px 10px;border:1px solid var(--line);vertical-align:top}
+tbody tr:nth-child(even){background:#f4f7fa}
+em{font-style:italic}
+.meaning{border-top:1px solid var(--line);padding:10px 0}
+.meaning:first-of-type{border-top:0}
+.meaning strong{color:var(--navy)}
+ul{padding-left:22px;margin:6px 0}
+.section-tag{display:inline-block;background:var(--teal);color:white;font-weight:700;padding:4px 10px;border-radius:5px;font-size:.78rem;letter-spacing:.04em;margin-bottom:9px}
+.question{padding:16px 0;border-top:1px solid var(--line)}
+.question:first-of-type{border-top:0}
+.qtitle{font-weight:700;color:var(--navy);margin-bottom:8px}
+.wordbank{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.word{background:#f0f5f9;border:1px solid #c8d7e4;color:var(--navy);padding:7px 10px;border-radius:7px;font-size:.92rem}
+.slots{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.slot{min-width:90px;max-width:100%;padding:8px 10px;border:1px dashed #9bb0c3;border-radius:7px;background:#fbfdff;color:var(--muted)}
+.slot select{max-width:100%;border:0;background:transparent;color:var(--ink);font:inherit}
+select.answer{width:100%;max-width:520px;padding:10px;border:1px solid #b9c8d7;border-radius:8px;font:inherit;background:white}
+.actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:18px}
+button{border:0;border-radius:8px;padding:12px 18px;font:inherit;font-weight:700;cursor:pointer}
+.primary{background:var(--navy);color:white}
+.primary:disabled{opacity:.45;cursor:not-allowed}
+.secondary{background:var(--pale);color:var(--navy)}
+.status{color:var(--red);font-weight:700;min-height:1.4em}
+.result{display:none;border:2px solid var(--teal);background:#f1faf9}
+.score{font-size:2.6rem;line-height:1.1;color:var(--navy);font-weight:800}
+.result-row{display:flex;gap:20px;flex-wrap:wrap;margin:14px 0}
+.result-row div{background:white;border:1px solid var(--line);padding:10px 14px;border-radius:8px}
+.locked{background:#f3f5f7!important;color:#7a8794!important}
+.correct{color:#18734b;font-weight:700}.incorrect{color:#a33d3d;font-weight:700}
+footer{text-align:center;color:var(--muted);font-size:.85rem;padding:20px}
+@media(max-width:620px){.student-grid{grid-template-columns:1fr}.card{padding:16px}table{font-size:.86rem}th,td{padding:7px}}
+@media print{header{background:white;color:black;border-bottom:2px solid #333}.sub,.kicker{color:#333}.card{box-shadow:none;break-inside:avoid}.actions{display:none}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <p class="kicker">Tata Bahasa Indonesia</p>
+  <h1>IMBUHAN BER-</h1>
+</div></header>
+<main>
+<section class="card" id="identitas">
+  <h2>Identitas Siswa</h2>
+  <p>Isi nama dan kelas sebelum memulai latihan.</p>
+  <div class="student-grid">
+    <div><label for="studentName">Nama</label><input id="studentName" type="text" autocomplete="off" maxlength="80" placeholder="Tuliskan nama siswa"></div>
+    <div><label for="studentClass">Kelas</label><input id="studentClass" type="text" autocomplete="off" maxlength="40" placeholder="Tuliskan kelas"></div>
+  </div>
+  <p class="small">Pastikan nama dan kelas ditulis dengan benar. Identitas ini akan muncul pada hasil akhir.</p>
+</section>
+
+<section class="card">
+  <h2>Materi: Imbuhan ber-</h2>
+  <h3>1. Pengertian dan Struktur Imbuhan ber-</h3>
+  <p>Imbuhan <em>ber-</em> adalah awalan yang ditambahkan pada kata dasar untuk membentuk kata baru. Kata yang menggunakan imbuhan <em>ber-</em> umumnya berfungsi sebagai kata kerja dan menyatakan tindakan, keadaan, atau jumlah.</p>
+  <div class="formula"><span class="pill">SUBJEK</span><strong>+</strong><span class="pill"><em>ber-</em> + KATA DASAR</span><strong>+</strong><span class="pill">KETERANGAN</span></div>
+  <p><strong>Pola kalimat:</strong> Subjek + kata ber- + keterangan</p>
+  <table><thead><tr><th>Subjek</th><th>Kata ber-</th><th>Keterangan</th></tr></thead><tbody>
+    <tr><td>Mereka</td><td><em>berkumpul</em></td><td>—</td></tr>
+    <tr><td>Dia</td><td><em>berkunjung</em></td><td>ke Eropa</td></tr>
+    <tr><td>Saya</td><td><em>berdiskusi</em></td><td>dengan Ratna</td></tr>
+  </tbody></table>
+  <h3>2. Fungsi dan Makna Imbuhan ber-</h3>
+  <div class="meaning"><strong>A. Melakukan suatu tindakan</strong><p>Sebagian besar kata berawalan <em>ber-</em> menyatakan makna melakukan tindakan atau aktivitas.</p>
+    <p>Contoh: Dia <em>berolahraga</em> setiap pagi. Penjahat itu <em>bersembunyi</em> di rumah kerabatnya. Orang itu <em>berbuat</em> curang. Saya <em>berpikir</em> sebelum mengambil keputusan.</p>
+  </div>
+  <div class="meaning"><strong>B. Melakukan tindakan secara bersama atau saling</strong><p>Ada sekelompok kata berawalan <em>ber-</em> yang menyatakan makna tindakan saling atau tindakan yang dilakukan bersama-sama.</p>
+    <p>Contoh: Saya <em>berdiskusi</em> dengan Ratna. Saya dan Ratna <em>berdiskusi</em>. Mereka <em>bertengkar</em>. Kami <em>berbagi</em> makanan.</p>
+  </div>
+  <div class="meaning"><strong>C. Melakukan pekerjaan atau mata pencaharian</strong><p>Awalan <em>ber-</em> juga dapat menyatakan kegiatan atau pekerjaan yang dilakukan sebagai mata pencaharian.</p>
+    <p>Contoh: Ayah saya <em>berdagang</em> sapi. Kakeknya <em>bertani</em>. Mereka <em>beternak</em> ayam.</p>
+  </div>
+  <div class="meaning"><strong>D. Melakukan perayaan atau kegiatan tertentu</strong><p>Awalan <em>ber-</em> dapat menyatakan tindakan merayakan atau melaksanakan suatu kegiatan.</p>
+    <p>Contoh: Saya <em>berumrah</em> tahun depan. Mereka <em>berlebaran</em> di rumah kerabat mereka. Adik saya <em>berulang tahun</em> bulan depan.</p>
+  </div>
+  <div class="meaning"><strong>E. Menunjukkan seseorang dalam suatu keadaan</strong><p>Awalan <em>ber-</em> dapat menyatakan keadaan atau kondisi seseorang.</p>
+    <p>Contoh: Saya <em>bersemangat</em> untuk pergi ke sana. Negara ini <em>bergantung</em> pada bantuan negara lain. Mereka <em>bergembira</em> merayakan kemenangan.</p>
+  </div>
+  <div class="meaning"><strong>F. Menunjukkan sesuatu dalam suatu keadaan</strong><p>Awalan <em>ber-</em> juga dapat menyatakan keadaan atau kondisi sesuatu, misalnya keadaan alam atau benda.</p>
+    <p>Contoh: Musim <em>berganti</em>. Angin <em>bertiup</em> dengan kencang. Roda itu <em>berputar</em>. Kendaraan tersebut <em>berbelok</em> ke kiri.</p>
+  </div>
+  <div class="meaning"><strong>G. Menunjukkan keadaan mengeluarkan sesuatu</strong><p>Dengan kata dasar berupa kata benda, seperti darah dan keringat, awalan <em>ber-</em> dapat menyatakan keadaan mengeluarkan sesuatu.</p>
+    <p>Contoh: Tangannya <em>berdarah</em>. Tubuhnya <em>berkeringat</em>. Matanya <em>berair</em>. Luka itu <em>bernanah</em>. Ayam itu <em>bertelur</em> setiap hari.</p>
+  </div>
+  <div class="meaning"><strong>H. Menunjukkan jumlah</strong><p>Jika kata dasar berupa kata bilangan, awalan <em>ber-</em> menyatakan makna jumlah.</p>
+    <p>Contoh: Saya pergi <em>berdua</em> dengan teman saya. Kami pergi <em>berdua</em> ke Bogor. Mereka <em>bertiga</em> pergi bersama.</p>
+  </div>
+  <h3>3. Ringkasan Makna Imbuhan ber-</h3>
+  <table><thead><tr><th>No.</th><th>Makna</th><th>Contoh</th></tr></thead><tbody>
+    <tr><td>1</td><td>Melakukan tindakan</td><td><em>berpikir</em>, <em>berolahraga</em></td></tr>
+    <tr><td>2</td><td>Melakukan tindakan bersama atau saling</td><td><em>berdiskusi</em>, <em>berbagi</em></td></tr>
+    <tr><td>3</td><td>Melakukan pekerjaan atau mata pencaharian</td><td><em>berdagang</em>, <em>bertani</em></td></tr>
+    <tr><td>4</td><td>Melakukan perayaan atau kegiatan</td><td><em>berumrah</em>, <em>berlebaran</em></td></tr>
+    <tr><td>5</td><td>Menunjukkan keadaan seseorang</td><td><em>bersemangat</em>, <em>bersabar</em></td></tr>
+    <tr><td>6</td><td>Menunjukkan keadaan sesuatu</td><td><em>berganti</em>, <em>bertiup</em></td></tr>
+    <tr><td>7</td><td>Menunjukkan keadaan mengeluarkan sesuatu</td><td><em>berdarah</em>, <em>berkeringat</em></td></tr>
+    <tr><td>8</td><td>Menunjukkan jumlah</td><td><em>berdua</em>, <em>bertiga</em></td></tr>
+  </tbody></table>
+  <div class="note"><strong>Hal penting untuk diingat</strong>
+    <ul><li>Imbuhan <em>ber-</em> diletakkan di awal kata dasar.</li><li>Imbuhan <em>ber-</em> umumnya membentuk kata kerja.</li><li>Makna kata <em>ber-</em> bergantung pada kata dasar dan konteks kalimat.</li><li>Kata yang menggunakan imbuhan <em>ber-</em> dapat menyatakan tindakan, keadaan, pekerjaan, kegiatan, maupun jumlah.</li></ul>
+  </div>
+</section>
+
+<section class="card" id="latihan">
+  <h2>Latihan Interaktif</h2>
+  <p class="small">Jumlah soal: 20 · Nilai maksimal: 100 · Setiap soal bernilai 5 poin.</p>
+  <div class="note">Kerjakan semua soal. Setelah tombol <strong>Kirim Jawaban</strong> ditekan, jawaban akan dikunci dan tidak dapat diubah. Nilai akan dihitung secara otomatis.</div>
+  <div class="section-tag">BAGIAN A · 10 SOAL</div>
+  <h3>A. Susunlah kata-kata di bawah ini menjadi satu kalimat yang mengandung ber-.</h3>
+  <p class="small">Pilih kata pada setiap kotak sesuai urutan kalimat yang benar. Kata yang perlu menggunakan imbuhan ber- sudah disajikan dalam bentuk yang tepat.</p>
+  <div id="partA"></div>
+  <div class="section-tag">BAGIAN B · 10 SOAL</div>
+  <h3>B. Pilihlah kata yang tepat!</h3>
+  <p>Pilihlah kata yang tersedia di dalam kotak untuk melengkapi kalimat-kalimat berikut.</p>
+  <div class="wordbank" id="wordBank"></div>
+  <div id="partB"></div>
+  <div class="actions">
+    <button class="primary" id="submitBtn" type="button">Kirim Jawaban</button>
+    <span class="status" id="formStatus" role="status"></span>
+  </div>
+</section>
+
+<section class="card result" id="result" aria-live="polite">
+  <h2>Hasil Latihan</h2>
+  <p>Latihan telah selesai. Jawaban sudah dikunci.</p>
+  <div class="result-row">
+    <div><span class="small">Nama</span><br><strong id="resultName"></strong></div>
+    <div><span class="small">Kelas</span><br><strong id="resultClass"></strong></div>
+  </div>
+  <div class="score" id="scoreText">0/100</div>
+  <p id="scoreMessage"></p>
+  <p><strong>Jawaban benar:</strong> <span id="correctCount"></span> dari 20 soal</p>
+  <p class="small">Silakan ambil tangkapan layar bagian ini untuk mengumpulkan hasil latihan sesuai instruksi guru.</p>
+  <div id="review"></div>
+  <div class="actions"><button class="secondary" type="button" onclick="window.print()">Cetak / Simpan PDF</button></div>
+</section>
+</main>
+<footer>Latihan Tata Bahasa Indonesia · Imbuhan ber-</footer>
+
+<script>
+const A = [
+ {words:["harus","kita","berbuat","terhadap","baik","selalu","sesama"],answer:["kita","harus","selalu","berbuat","baik","terhadap","sesama"],display:"Kita harus selalu berbuat baik terhadap sesama."},
+ {words:["di","Anda","tidak","boleh","berburu","binatang","liar","hutan","ini"],answer:["Anda","tidak","boleh","berburu","binatang","liar","di","hutan","ini"],display:"Anda tidak boleh berburu binatang liar di hutan ini."},
+ {words:["pada","akhir","pekan","banyak","orang","bertamasya","ke","daerah","pegunungan"],answer:["pada","akhir","pekan","banyak","orang","bertamasya","ke","daerah","pegunungan"],display:"Pada akhir pekan banyak orang bertamasya ke daerah pegunungan."},
+ {words:["pemerintah","sebaiknya","berterus","terang","tentang","kondisi","negara","akhir-akhir","ini"],answer:["pemerintah","sebaiknya","berterus","terang","tentang","kondisi","negara","akhir-akhir","ini"],display:"Pemerintah sebaiknya berterus terang tentang kondisi negara akhir-akhir ini."},
+ {words:["tubuhnya","berkeringat","setelah","berolahraga","selama","satu","jam"],answer:["tubuhnya","berkeringat","setelah","berolahraga","selama","satu","jam"],display:"Tubuhnya berkeringat setelah berolahraga selama satu jam."},
+ {words:["dengan","senang","orang","dia","bergaul","macam-macam"],answer:["dia","senang","bergaul","dengan","macam-macam","orang"],display:"Dia senang bergaul dengan macam-macam orang."},
+ {words:["Wanda","teman-temannya","karena","berbohong","sering","dijauhi"],answer:["Wanda","sering","dijauhi","teman-temannya","karena","berbohong"],display:"Wanda sering dijauhi teman-temannya karena berbohong."},
+ {words:["sejak","sudah","Jono","dengan","berpisah","lima","lalu","tahun","istrinya","yang"],answer:["Jono","sudah","berpisah","dengan","istrinya","sejak","lima","tahun","yang","lalu"],display:"Jono sudah berpisah dengan istrinya sejak lima tahun yang lalu."},
+ {words:["kantor","akan","saya","dengan","berbicara","kepala","besok","itu"],answer:["besok","saya","akan","berbicara","dengan","kepala","kantor","itu"],display:"Besok saya akan berbicara dengan kepala kantor itu."},
+ {words:["sudah","apakah","kepala","Anda","dengan","sekolah","bertemu"],answer:["apakah","Anda","sudah","bertemu","dengan","kepala","sekolah"],display:"Apakah Anda sudah bertemu dengan kepala sekolah?"}
+];
+const B = [
+ {q:"Penjahat yang dikejar polisi itu ________ di rumah penduduk.",answer:"bersembunyi"},
+ {q:"Nenek saya sakit keras. Ia akan ________ ke Jakarta.",answer:"berobat"},
+ {q:"Wajah Amin luka karena kemarin ia ________ dengan Aman.",answer:"berkelahi"},
+ {q:"Ayahnya hidup dari ________ jagung.",answer:"bertanam"},
+ {q:"Mengapa matamu ________? Apakah kamu sakit mata?",answer:"berair"},
+ {q:"Setelah berolahraga selama 1 jam, tubuhnya ________.",answer:"berkeringat"},
+ {q:"Mereka sedang ________ karena ada anggota keluarga yang meninggal.",answer:"berduka"},
+ {q:"Suami istri itu sering ________. Suara mereka bisa didengar oleh tetangga di sekitarnya.",answer:"bertengkar"},
+ {q:"Dia memang sering ________. Kita jangan percaya kepada kata-katanya.",answer:"berbohong"},
+ {q:"Jangan ________ saja. Silakan duduk di sini.",answer:"berdiri"}
+];
+const bank=["bersembunyi","berobat","bertani","bertengkar","berbohong","berduka","bertanam","bercermin","berdiri","berair","berkelahi","berkeringat"];
+const shuffle = arr => [...arr].sort(()=>Math.random()-.5);
+const partA=document.getElementById("partA");
+A.forEach((item,i)=>{
+ const div=document.createElement("div");div.className="question";
+ const title=document.createElement("div");title.className="qtitle";title.textContent=`${i+1}. Susun kata-kata berikut menjadi kalimat yang benar:`;
+ div.appendChild(title);
+ const selects=document.createElement("div");selects.className="slots";
+ const shuffled=shuffle(item.words);
+ shuffled.forEach((word,j)=>{
+   const label=document.createElement("label");label.className="slot";label.style.display="inline-flex";label.style.alignItems="center";label.style.gap="4px";label.style.margin="0";
+   const sel=document.createElement("select");sel.setAttribute("aria-label",`Soal A nomor ${i+1}, posisi ${j+1}`);
+   const placeholder=document.createElement("option");placeholder.value="";placeholder.textContent="Pilih kata";sel.appendChild(placeholder);
+   item.words.forEach(w=>{const op=document.createElement("option");op.value=w;op.textContent=w;sel.appendChild(op)});
+   label.appendChild(sel);selects.appendChild(label);
+ });
+ div.appendChild(selects);
+ const bankline=document.createElement("p");bankline.className="small";bankline.textContent="Kata tersedia: "+shuffled.join(" · ");
+ div.appendChild(bankline);partA.appendChild(div);
+});
+const wordBank=document.getElementById("wordBank");
+bank.forEach(w=>{const s=document.createElement("span");s.className="word";s.innerHTML="<em>"+w+"</em>";wordBank.appendChild(s)});
+const partB=document.getElementById("partB");
+B.forEach((item,i)=>{
+ const div=document.createElement("div");div.className="question";
+ const p=document.createElement("p");p.className="qtitle";p.textContent=`${i+1}. ${item.q}`;
+ const sel=document.createElement("select");sel.className="answer";sel.setAttribute("aria-label",`Soal B nomor ${i+1}`);
+ const first=document.createElement("option");first.value="";first.textContent="Pilih jawaban";sel.appendChild(first);
+ bank.forEach(w=>{const o=document.createElement("option");o.value=w;o.textContent=w;sel.appendChild(o)});
+ div.appendChild(p);div.appendChild(sel);partB.appendChild(div);
+});
+function lockAll(){
+ document.querySelectorAll("#latihan select").forEach(s=>{s.disabled=true;s.classList.add("locked")});
+ document.getElementById("submitBtn").disabled=true;
+ document.getElementById("studentName").readOnly=true;
+ document.getElementById("studentClass").readOnly=true;
+}
+document.getElementById("submitBtn").addEventListener("click",()=>{
+ const name=document.getElementById("studentName").value.trim();
+ const cls=document.getElementById("studentClass").value.trim();
+ const status=document.getElementById("formStatus");
+ if(!name||!cls){status.textContent="Lengkapi nama dan kelas terlebih dahulu.";(!name?document.getElementById("studentName"):document.getElementById("studentClass")).focus();return;}
+ const aSelects=[...document.querySelectorAll("#partA .question")];
+ let score=0, correct=0, review=[];
+ A.forEach((item,i)=>{
+   const values=[...aSelects[i].querySelectorAll("select")].map(s=>s.value);
+   const ok=values.length===item.answer.length && values.every((v,j)=>v===item.answer[j]);
+   if(ok){score+=5;correct++;}
+   review.push({label:`A${i+1}`,ok,correctAnswer:item.display});
+ });
+ B.forEach((item,i)=>{
+   const val=partB.querySelectorAll("select")[i].value;
+   const ok=val===item.answer;
+   if(ok){score+=5;correct++;}
+   review.push({label:`B${i+1}`,ok,correctAnswer:item.answer});
+ });
+ lockAll();
+ document.getElementById("resultName").textContent=name;
+ document.getElementById("resultClass").textContent=cls;
+ document.getElementById("scoreText").textContent=`${score}/100`;
+ document.getElementById("correctCount").textContent=correct;
+ document.getElementById("scoreMessage").textContent=score>=90?"Sangat baik!":score>=75?"Bagus! Terus tingkatkan pemahamanmu.":score>=60?"Cukup baik. Pelajari kembali materi dan contoh kalimat.":"Tetap semangat. Baca kembali materi imbuhan ber- dan berlatih lagi.";
+ const reviewEl=document.getElementById("review");reviewEl.innerHTML="";
+ const h=document.createElement("h3");h.textContent="Pemeriksaan jawaban";reviewEl.appendChild(h);
+ review.forEach(r=>{
+   const p=document.createElement("p");p.className=r.ok?"correct":"incorrect";
+   p.textContent=`${r.label}: ${r.ok?"Benar":"Belum tepat"}${r.label[0]==="A"&&!r.ok?" · Jawaban: "+r.correctAnswer:(!r.ok?" · Jawaban: "+r.correctAnswer:"")}`;
+   reviewEl.appendChild(p);
+ });
+ document.getElementById("result").style.display="block";
+ document.getElementById("result").scrollIntoView({behavior:"smooth",block:"start"});
+ status.textContent="";
+});
+</script>
+</body>
+</html>
