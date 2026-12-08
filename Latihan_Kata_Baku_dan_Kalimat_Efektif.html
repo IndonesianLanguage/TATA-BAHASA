@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KATA BAKU DAN KALIMAT EFEKTIF</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Google+Sans:wght@400;500;600;700&display=swap');
+  :root { --ink:#202124; --muted:#5f6368; --line:#dadce0; --blue:#1a73e8; --pale:#f8fafd; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f1f3f4; color:var(--ink); font-family:"Google Sans","Product Sans",Arial,sans-serif; font-size:12pt; line-height:1.5; }
+  .page { max-width:900px; margin:28px auto; padding:34px 42px 40px; background:#fff; border:1px solid #e0e0e0; border-radius:12px; box-shadow:0 2px 8px #0000000d; }
+  .subject { text-align:center; color:var(--muted); font-size:10pt; font-weight:500; letter-spacing:.3px; margin-bottom:3px; }
+  h1 { text-align:center; font-size:20pt; line-height:1.25; margin:0 0 22px; font-weight:700; }
+  .instructions { background:var(--pale); border:1px solid var(--line); border-radius:8px; padding:12px 16px; margin-bottom:20px; }
+  .instructions strong { display:block; margin-bottom:3px; }
+  .student { border:1px solid var(--line); border-radius:8px; padding:16px; margin-bottom:22px; }
+  .student h2 { font-size:13pt; margin:0 0 12px; }
+  .fields { display:grid; grid-template-columns:1fr 1fr; gap:14px; }
+  label.field { display:block; font-weight:500; }
+  input[type=text] { display:block; width:100%; margin-top:5px; padding:10px 11px; border:1px solid #bdc1c6; border-radius:6px; font:inherit; font-size:12pt; }
+  .question { border:1px solid var(--line); border-radius:8px; padding:15px 16px; margin:0 0 13px; }
+  .qtext { font-weight:500; margin:0 0 10px; }
+  .options { display:grid; grid-template-columns:1fr 1fr; gap:7px 18px; }
+  .option { display:flex; align-items:flex-start; gap:8px; padding:3px 0; cursor:pointer; font-weight:400; }
+  .option input { margin:5px 0 0; accent-color:var(--blue); flex:0 0 auto; }
+  .actions { display:flex; flex-wrap:wrap; gap:10px; margin-top:22px; align-items:center; }
+  button { border:0; border-radius:24px; padding:11px 22px; font:inherit; font-size:12pt; font-weight:600; cursor:pointer; }
+  #submitBtn { color:white; background:var(--blue); }
+  #printBtn { color:var(--blue); background:#e8f0fe; display:none; }
+  button:disabled { opacity:.55; cursor:not-allowed; }
+  .note { color:var(--muted); font-size:10pt; }
+  #result { display:none; margin-top:22px; border:2px solid var(--blue); border-radius:10px; padding:18px; }
+  #result h2 { margin:0 0 10px; font-size:16pt; }
+  .score { font-size:24pt; font-weight:700; margin:5px 0; }
+  .result-meta { display:grid; grid-template-columns:1fr 1fr; gap:8px; margin:10px 0 14px; }
+  .meta-box { background:#f8f9fa; border-radius:6px; padding:9px 11px; }
+  .meta-label { display:block; color:var(--muted); font-size:10pt; }
+  .locked { color:#137333; font-weight:600; margin-top:10px; }
+  .error { color:#b3261e; font-weight:500; margin-top:8px; display:none; }
+  @media(max-width:620px) {
+    .page { margin:0; padding:24px 16px 30px; border-radius:0; }
+    .fields,.options,.result-meta { grid-template-columns:1fr; }
+    h1 { font-size:18pt; }
+  }
+  @media print {
+    body { background:#fff; }
+    .page { margin:0; max-width:none; border:0; box-shadow:none; padding:12mm; }
+    .actions,.instructions .screen-only { display:none !important; }
+    #result { display:block !important; break-inside:avoid; }
+    .question { break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="subject">Bahasa Indonesia</div>
+  <h1>KATA BAKU DAN KALIMAT EFEKTIF</h1>
+
+  <div class="instructions">
+    <strong>Petunjuk Pengerjaan</strong>
+    Tuliskan nama dan kelas terlebih dahulu. Bacalah setiap soal dengan teliti, lalu pilih satu jawaban yang paling tepat. Setelah selesai, klik <b>Kirim Jawaban</b>. Jawaban tidak dapat diubah setelah dikirim. Screenshot hasil akhir yang menampilkan nama, kelas, dan nilai, kemudian unggah ke Google Classroom.
+  </div>
+
+  <section class="student" aria-label="Identitas siswa">
+    <h2>Identitas Siswa</h2>
+    <div class="fields">
+      <label class="field">Nama
+        <input type="text" id="studentName" autocomplete="name" maxlength="80" placeholder="Masukkan nama" required>
+      </label>
+      <label class="field">Kelas
+        <input type="text" id="studentClass" maxlength="40" placeholder="Masukkan kelas" required>
+      </label>
+    </div>
+    <div class="error" id="identityError">Silakan isi nama dan kelas sebelum mengirim jawaban.</div>
+  </section>
+
+  <form id="quizForm" autocomplete="off">
+    <div id="questions"></div>
+    <div class="actions">
+      <button type="submit" id="submitBtn">Kirim Jawaban</button>
+      <button type="button" id="printBtn" onclick="window.print()">Cetak / Simpan PDF</button>
+      <span class="note">Jumlah soal: 20 · Nilai maksimal: 100</span>
+    </div>
+  </form>
+
+  <section id="result" aria-live="polite">
+    <h2>Hasil Latihan</h2>
+    <div class="result-meta">
+      <div class="meta-box"><span class="meta-label">Nama</span><strong id="resultName"></strong></div>
+      <div class="meta-box"><span class="meta-label">Kelas</span><strong id="resultClass"></strong></div>
+    </div>
+    <div class="score" id="scoreText"></div>
+    <div id="scoreDetail"></div>
+    <div class="locked">Jawaban telah dikirim dan dikunci. Jawaban tidak dapat diubah atau direvisi.</div>
+    <p class="note">Silakan screenshot bagian hasil ini. Pastikan nama, kelas, dan nilai terlihat sebelum mengunggahnya ke Google Classroom.</p>
+  </section>
+</main>
+<script>
+const quiz = [
+ {q:"Di bawah ini yang termasuk kosakata baku adalah ....",o:["sistim","perduli","apotek","himbau"],a:2},
+ {q:"Kata yang telah sesuai dengan pedoman dan kaidah bahasa Indonesia disebut ....",o:["kata tanya","kata efektif","kata baku","kata tidak baku"],a:2},
+ {q:"Kalimat di bawah ini yang menggunakan kosakata baku yang tepat adalah ....",o:["Sungai itu sudah berwarna item.","Sandal milik Andi sedang dipake Bayu.","Ayah ke kantor naek motor.","Risna lahir di bulan November."],a:3},
+ {q:"Ibu membuat kue cucur sangat terlalu manis, sehingga tak enak dimakan. Kalimat tersebut akan menjadi efektif dengan menghilangkan kata ....",o:["sehingga","sangat","membuat","enak"],a:1},
+ {q:"Setelah sekian lama akhirnya dia mampu mempikat hati konsumen agar menggunakan produknya. Kata yang dicetak miring seharusnya ....",o:["pikat","memperikat","memikat","mengikat"],a:2},
+ {q:"Bunga-bunga mawar, anyelir, dan melati sangat disukainya. Perbaikan kalimat tersebut agar menjadi efektif adalah dengan cara ....",o:["mengganti bunga-bunga menjadi para bunga","mengganti kata disukainya menjadi menyukainya","menghilangkan kata 'dan'","menghilangkan kata bunga-bunga"],a:3},
+ {q:"Kata baku yang tepat ....",o:["ijazah","ijasah"],a:0},
+ {q:"Kata baku yang tepat ....",o:["sistim","sistem"],a:1},
+ {q:"Harga cabe di pasar sedang mahal. Manakah kata yang tidak baku pada kalimat di atas?",o:["harga","pasar","cabe","mahal"],a:2},
+ {q:"Saya membeli sepatu bola dan untuk saya mengikuti JNY CUP. Ubahlah kalimat di atas menjadi kalimat efektif ....",o:["Saya membeli sepatu bola dan saya mengikuti JNY CUP.","Membeli sepatu bola untuk saya mengikuti JNY CUP.","Saya membeli sepatu bola untuk mengikuti JNY CUP.","Membeli sepatu bola dan saya mengikuti JNY CUP."],a:2},
+ {q:"Pilihlah kata berikut yang merupakan kata baku!",o:["Kaus","Kaos"],a:0},
+ {q:"Pilihlah kata berikut yang merupakan kata baku!",o:["Akherat","Akhirat"],a:1},
+ {q:"Cara untuk merawat kulit adalah sangatlah mudah. Kalimat tersebut tidak efektif karena ....",o:["penggunaan kata 'merawat' seharusnya 'memelihara'","pemborosan kata 'sangat'","penggunaan kata 'adalah' tidak berfungsi","kata 'untuk' seharusnya 'guna'"],a:2},
+ {q:"Berikut yang merupakan kalimat efektif adalah ....",o:["Penebangan pohon itu kami dibantu oleh semua warga desa.","Siswa kelas IV senang memelihara hewan dan tumbuhan.","Saya hanya memiliki satu tanaman peliharaan saja.","Bagi para siswa-siswa diharapkan datang pukul 07.30 WIB."],a:1},
+ {q:"Bunga ini merupakan adalah bunga favoritnya.",o:["Kalimat Tidak Efektif","Kalimat Efektif"],a:0},
+ {q:"Di bawah ini yang merupakan kalimat efektif adalah ....",o:["Malam ini sangat dingin.","Pada malam ini sangat dingin."],a:0},
+ {q:"Berikut ini ciri-ciri kalimat efektif, kecuali ....",o:["tidak bertele-tele","menimbulkan kesalahan penafsiran","sistematis","mudah dipahami"],a:1},
+ {q:"'Para siswa-siswa sedang belajar di kelas'. Kalimat tersebut tidak efektif. Perbaikan yang benar agar menjadi kalimat efektif adalah ....",o:["Para siswa sedang belajar di kelas.","Siswa-siswa sedang belajar-belajar di kelas.","Para-para siswa sedang belajar di kelas.","Para siswa sedang belajar di kelas-kelas."],a:0},
+ {q:"Pilihlah kata baku dari pasangan berikut: pedas - pedes.",o:["pedes","pedas"],a:1},
+ {q:"Pilihlah penulisan kata baku yang tepat untuk kata 'nasihat'.",o:["Nasehat","Nasihhat","Nasehhat","Nasihat"],a:3}
+];
+const letters = ["A","B","C","D"];
+const container = document.getElementById("questions");
+quiz.forEach((item,i)=>{
+  const section=document.createElement("section");
+  section.className="question";
+  const q=document.createElement("p");
+  q.className="qtext";
+  q.textContent=(i+1)+". "+item.q;
+  section.appendChild(q);
+  const opts=document.createElement("div");
+  opts.className="options";
+  item.o.forEach((option,j)=>{
+    const label=document.createElement("label");
+    label.className="option";
+    const radio=document.createElement("input");
+    radio.type="radio"; radio.name="q"+i; radio.value=String(j); radio.required=true;
+    const span=document.createElement("span");
+    span.textContent=letters[j]+") "+option;
+    label.append(radio,span); opts.appendChild(label);
+  });
+  section.appendChild(opts); container.appendChild(section);
+});
+const form=document.getElementById("quizForm");
+form.addEventListener("submit",(event)=>{
+  event.preventDefault();
+  const name=document.getElementById("studentName").value.trim();
+  const studentClass=document.getElementById("studentClass").value.trim();
+  const err=document.getElementById("identityError");
+  if(!name || !studentClass){ err.style.display="block"; (!name?document.getElementById("studentName"):document.getElementById("studentClass")).focus(); return; }
+  err.style.display="none";
+  if(!form.reportValidity()) return;
+  let correct=0;
+  quiz.forEach((item,i)=>{
+    const selected=form.querySelector('input[name="q'+i+'"]:checked');
+    if(selected && Number(selected.value)===item.a) correct++;
+  });
+  const score=correct*5;
+  document.getElementById("resultName").textContent=name;
+  document.getElementById("resultClass").textContent=studentClass;
+  document.getElementById("scoreText").textContent=score+" / 100";
+  document.getElementById("scoreDetail").textContent="Jawaban benar: "+correct+" dari "+quiz.length+" soal.";
+  document.getElementById("result").style.display="block";
+  form.querySelectorAll("input,button").forEach(el=>el.disabled=true);
+  document.getElementById("studentName").disabled=true;
+  document.getElementById("studentClass").disabled=true;
+  document.getElementById("printBtn").style.display="inline-block";
+  document.getElementById("result").scrollIntoView({behavior:"smooth",block:"start"});
+});
+</script>
+</body>
+</html>
